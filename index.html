@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1200,initial-scale=1" />
+    <title>Посмотри в окно</title>
+    <link rel="preload" href="style.css" as="style">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="page">
+        <main class="content" role="main">
+            <!-- LEFT: result block -->
+            <section class="result" aria-label="Видео">
+                <div class="result__video-container">
+                    <video class="result__video" controls muted playsinline>
+                        <!-- src ставит скрипт -->
+                        Ваш браузер не поддерживает видео.
+                    </video>
+
+                    <div class="result__preloader visually-hidden" aria-hidden="true">
+                        <div class="spinner"></div>
+                    </div>
+
+                    <div class="result__error visually-hidden" role="status"></div>
+                </div>
+
+                <form class="search-form" action="#" novalidate>
+                    <div class="search-form__left">
+                        <label class="search-form__label search-form__city">
+                            <span class="search-form__fieldset-title">Город</span>
+                            <div class="search-form__input">
+                                <input type="text" name="city" placeholder="Санкт-Петербург, например"
+                                    class="search-form__text" />
+                            </div>
+                        </label>
+
+                        <fieldset class="search-form__fieldset" aria-label="Время суток">
+                            <legend class="visually-hidden">Время суток</legend>
+                            <span class="search-form__fieldset-title">Время суток</span>
+                            <div class="search-form__checkbox-list">
+                                <label class="search-form__checkbox">
+                                    <input class="visually-hidden" type="checkbox" name="time" value="morning">
+                                    <span class="search-form__pseudo-checkbox" aria-hidden="true"></span>
+                                    <span class="search-form__checkbox-text">Утро</span>
+                                </label>
+
+                                <label class="search-form__checkbox">
+                                    <input class="visually-hidden" type="checkbox" name="time" value="day">
+                                    <span class="search-form__pseudo-checkbox" aria-hidden="true"></span>
+                                    <span class="search-form__checkbox-text">День</span>
+                                </label>
+
+                                <label class="search-form__checkbox">
+                                    <input class="visually-hidden" type="checkbox" name="time" value="night">
+                                    <span class="search-form__pseudo-checkbox" aria-hidden="true"></span>
+                                    <span class="search-form__checkbox-text">Ночь</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="search-form__right">
+                        <button class="button search-form__submit-button" type="submit">Найти</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- RIGHT: details / card list -->
+            <aside class="content__details" aria-label="Результаты поиска">
+                <h1 class="title">ПО-<span class="content__accent">СМОТРИ<br>В ОКНО</span></h1>
+
+                <div class="content__search-results">
+                    <ul class="content__list" tabindex="0" aria-live="polite"></ul>
+                    <div class="content__list-preloader visually-hidden">
+                        <div class="spinner small"></div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Templates -->
+    <template class="video-card-template">
+        <li class="content__list-item">
+            <a class="content__card-link" href="#" data-src="">
+                <div class="content__video-card">
+                    <div class="content__video-card-description-container">
+                        <h3 class="content__video-card-title"></h3>
+                        <p class="content__video-card-description"></p>
+                    </div>
+                    <div class="content__video-card-thumbnail"><img alt=""></div>
+                </div>
+            </a>
+        </li>
+    </template>
+
+    <template class="preloader-template">
+        <div class="preloader">
+            <div class="spinner"></div>
+        </div>
+    </template>
+
+    <template class="more-button-template">
+        <div class="more-wrap">
+            <button class="button more-button">Показать ещё</button>
+        </div>
+    </template>
+
+    <template class="error-template">
+        <div class="error-block">
+            <p class="error-text"></p>
+        </div>
+    </template>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
